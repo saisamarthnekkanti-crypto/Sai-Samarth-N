@@ -6,9 +6,10 @@
     <title>Shravya & Yeshwanth - Wedding Invitation</title>
     <style>
         :root {
-            --bg-color: #fcf9f5;
-            --card-bg: #ffffff;
+            --bg-cream: #fbf7f0;
+            --card-bg: #fffdf9;
             --accent-gold: #c5a059;
+            --accent-dark-gold: #9d7833;
             --text-dark: #3a332c;
             --text-muted: #7a736a;
         }
@@ -21,7 +22,7 @@
         }
 
         body {
-            background-color: #1a1a1a;
+            background-color: #2b2b2b;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -35,7 +36,7 @@
             max-width: 420px;
             height: 100vh;
             max-height: 860px;
-            background-color: var(--bg-color);
+            background-color: var(--bg-cream);
             position: relative;
             overflow-y: auto;
             box-shadow: 0 20px 50px rgba(0,0,0,0.5);
@@ -55,7 +56,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #f3efe6;
+            background-color: #f5eedf;
             z-index: 100;
             display: flex;
             flex-direction: column;
@@ -63,7 +64,7 @@
             align-items: center;
             transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
             cursor: pointer;
-            box-shadow: inset 0 0 100px rgba(197, 160, 89, 0.15);
+            box-shadow: inset 0 0 100px rgba(197, 160, 89, 0.2);
         }
 
         .envelope-container.open {
@@ -84,8 +85,8 @@
             align-items: center;
             position: relative;
             box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            background-image: radial-gradient(#c5a059 0.5px, transparent 0.5px);
-            background-size: 15px 15px;
+            background-image: radial-gradient(#c5a059 0.6px, transparent 0.6px);
+            background-size: 16px 16px;
         }
 
         .seal {
@@ -114,60 +115,80 @@
         .tap-instruction {
             margin-top: 20px;
             font-size: 14px;
-            color: var(--accent-gold);
+            color: var(--accent-dark-gold);
             letter-spacing: 2px;
             text-transform: uppercase;
         }
 
-        /* Invitation Main Content */
+        /* Wedding Styled Card Container */
         .invitation-content {
             padding: 40px 24px;
             text-align: center;
+            background-color: var(--card-bg);
+            min-height: 100%;
+            position: relative;
+            /* Damask Pattern Background */
+            background-image: radial-gradient(#d4c098 0.75px, transparent 0.75px), radial-gradient(#d4c098 0.75px, #fffdf9 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            border: 12px solid transparent;
+            border-image: linear-gradient(to bottom, #d4af37, #f3e5ab, #d4af37) 1;
         }
 
+        /* Floral Decorative Corners */
+        .invitation-content::before, .invitation-content::after {
+            content: "🌸";
+            font-size: 28px;
+            position: absolute;
+            filter: sepia(0.3) hue-rotate(300deg);
+        }
+        .invitation-content::before { top: 10px; right: 15px; }
+        .invitation-content::after { bottom: 10px; left: 15px; }
+
         .header-title {
-            font-size: 14px;
+            font-size: 13px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: var(--accent-gold);
+            color: var(--accent-dark-gold);
             margin-bottom: 8px;
         }
 
         .couple-names {
-            font-size: 28px;
+            font-size: 26px;
             color: var(--text-dark);
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             font-weight: normal;
         }
 
         .divider {
-            width: 60px;
+            width: 80px;
             height: 1px;
-            background-color: var(--accent-gold);
-            margin: 20px auto;
+            background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+            margin: 18px auto;
         }
 
         /* Scratch Card Section */
         .scratch-section {
-            margin: 30px 0;
+            margin: 25px 0;
         }
 
         .scratch-title {
-            font-size: 13px;
+            font-size: 12px;
             letter-spacing: 1.5px;
             text-transform: uppercase;
             color: var(--text-muted);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .scratch-container {
             position: relative;
-            width: 260px;
-            height: 80px;
+            width: 250px;
+            height: 70px;
             margin: 0 auto;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
 
         .scratch-reveal-text {
@@ -177,14 +198,12 @@
             width: 100%;
             height: 100%;
             background-color: #fff;
-            border: 1px solid var(--accent-gold);
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 18px;
             font-weight: bold;
             color: var(--text-dark);
-            border-radius: 8px;
         }
 
         #scratchCanvas {
@@ -197,32 +216,35 @@
             touch-action: none;
         }
 
-        /* Details Section */
+        /* Family Details (Without Bride/Groom labels) */
         .parents-info {
             font-size: 14px;
             line-height: 1.6;
             color: var(--text-dark);
-            margin: 25px 0;
+            margin: 20px 0;
         }
 
-        .parents-info strong {
-            color: var(--accent-gold);
+        .person-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--accent-dark-gold);
+            margin-top: 10px;
         }
 
         .timeline {
-            margin: 30px 0;
-            background: #ffffff;
-            padding: 20px;
+            margin: 25px 0;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 18px;
             border-radius: 12px;
             border: 1px solid #f0e6d2;
         }
 
         .timeline-title {
-            font-size: 16px;
-            color: var(--accent-gold);
-            margin-bottom: 15px;
+            font-size: 14px;
+            color: var(--accent-dark-gold);
+            margin-bottom: 12px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
         }
 
         .event-item {
@@ -230,7 +252,7 @@
             justify-content: space-between;
             padding: 8px 0;
             border-bottom: 1px dashed #e5e0d8;
-            font-size: 14px;
+            font-size: 13.5px;
         }
 
         .event-item:last-child {
@@ -240,13 +262,13 @@
         /* Map Button */
         .btn-location {
             display: inline-block;
-            margin-top: 15px;
-            padding: 12px 24px;
-            background-color: var(--accent-gold);
+            margin-top: 12px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
             color: #ffffff;
             text-decoration: none;
             border-radius: 25px;
-            font-size: 14px;
+            font-size: 13px;
             letter-spacing: 1px;
             box-shadow: 0 4px 10px rgba(197, 160, 89, 0.3);
         }
@@ -272,17 +294,19 @@
                 <p class="scratch-title">Scratch to reveal the date</p>
                 <div class="scratch-container">
                     <div class="scratch-reveal-text">27th August 2026</div>
-                    <canvas id="scratchCanvas" width="260" height="80"></canvas>
+                    <canvas id="scratchCanvas" width="250" height="70"></canvas>
                 </div>
             </div>
 
             <div class="parents-info">
-                <p><strong>Bride:</strong> Shravya</p>
+                <div class="person-name">Shravya</div>
                 <p>D/o Mr. Srinivas Chowdary & Mrs. Gayathri</p>
                 <br>
-                <p><strong>Groom:</strong> Yeshwanth</p>
+                <div class="person-name">Yeshwanth</div>
                 <p>S/o Mr. Lakshmi Prasad & Mrs. Sarala</p>
             </div>
+
+            <div class="divider"></div>
 
             <div class="timeline">
                 <h3 class="timeline-title">Program Timeline</h3>
@@ -296,21 +320,19 @@
                 </div>
             </div>
 
-            <div style="margin-top: 20px;">
-                <p style="font-size: 13px; color: var(--text-muted); text-transform: uppercase;">Venue</p>
-                <h3 style="font-size: 18px; margin: 5px 0;">Bapuji Samudaya Bhavan</h3>
+            <div style="margin-top: 15px;">
+                <p style="font-size: 12px; color: var(--text-muted); text-transform: uppercase;">Venue</p>
+                <h3 style="font-size: 17px; margin: 4px 0;">Bapuji Samudaya Bhavan</h3>
                 <a href="https://maps.app.goo.gl/rvB7PHJ6fBiUbWxq8" target="_blank" class="btn-location">Open in Google Maps</a>
             </div>
         </div>
     </div>
 
     <script>
-        // Open Envelope
         function openEnvelope() {
             document.getElementById('envelope').classList.add('open');
         }
 
-        // Scratch Card Canvas
         const canvas = document.getElementById('scratchCanvas');
         const ctx = canvas.getContext('2d');
         let isDrawing = false;
@@ -319,11 +341,10 @@
             ctx.fillStyle = '#dcd3c1';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Add text overlay on the scratch surface
-            ctx.fillStyle = '#8c7a5c';
-            ctx.font = '14px Georgia';
+            ctx.fillStyle = '#7a6a4f';
+            ctx.font = '13px Georgia';
             ctx.textAlign = 'center';
-            ctx.fillText('Scratch Here', canvas.width / 2, canvas.height / 2 + 5);
+            ctx.fillText('Scratch Here', canvas.width / 2, canvas.height / 2 + 4);
         }
 
         function scratch(e) {
@@ -337,7 +358,7 @@
 
             ctx.globalCompositeOperation = 'destination-out';
             ctx.beginPath();
-            ctx.arc(x, y, 18, 0, Math.PI * 2);
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
             ctx.fill();
         }
 
